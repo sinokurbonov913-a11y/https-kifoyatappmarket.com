@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1224">
+<title>KifoyatAppMarket</title>
+<style>
+:root{--bg:#0b1224;--card:#151f38;--card2:#202d49;--border:#2b3b5d;--text:#f5f7ff;--muted:#9baac5;--primary:#7967ff;--danger:#e65368}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#101a31;border-bottom:1px solid var(--border);padding:13px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7967ff,#368cff);display:grid;place-items:center;font-size:22px}
+.brand h2{font-size:17px;margin:0}.brand small{color:var(--muted)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:10px;background:var(--primary);color:white;padding:11px 14px;font-weight:bold}
+.secondary{background:var(--card2);border:1px solid var(--border);color:var(--text)}.danger{background:var(--danger)}
+select{background:var(--card2);color:white;border:1px solid var(--border);border-radius:9px;padding:10px}
+main{width:92%;max-width:1100px;margin:28px auto}
+.hero{padding:32px 24px;border-radius:20px;background:linear-gradient(120deg,#34277a,#183d72)}
+.hero h1{font-size:29px;margin:0 0 10px}.hero p{color:#d4dafa;line-height:1.6;margin:0}
+.search{margin-top:20px;width:min(100%,540px);padding:14px;border:1px solid #6575a4;background:#101a35;color:white;border-radius:10px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:25px 0 15px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.cat{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:20px;padding:9px 14px}.cat.active{background:var(--primary);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.app{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px}.app img{width:100%;height:135px;object-fit:cover;border-radius:11px;background:var(--card2)}
+.app h3{margin:12px 0 7px}.app p{font-size:13px;line-height:1.5;color:var(--muted);min-height:38px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:12px 0}.row{display:flex;gap:7px}.row button{flex:1}
+footer{text-align:center;border-top:1px solid var(--border);padding:25px;color:var(--muted);margin-top:45px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#000b;padding:15px;align-items:center;justify-content:center;overflow:auto}.modal.show{display:flex}
+.panel{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:17px;padding:20px}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.close{background:var(--card2);color:white;border:0;border-radius:8px;padding:8px 12px}
+.field{margin:12px 0}.field label{display:block;color:#bdc9e2;font-size:13px;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--border);background:#0d1730;color:white}.field textarea{min-height:85px}
+.adminitem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);padding:11px;border-radius:10px;margin-top:9px}.adminitem small{color:var(--muted)}
+.detailimg{width:100%;height:180px;object-fit:cover;border-radius:12px}.muted{color:var(--muted);line-height:1.6}
+@media(max-width:600px){header{padding:10px 4%}.brand h2{font-size:13px}.brand small{font-size:10px}.logo{width:35px;height:35px}.actions{gap:5px}.actions .btn{padding:9px;font-size:12px}.hero{padding:25px 17px}.hero h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.app{padding:9px}.app img{height:105px}.app h3{font-size:14px}.app p{font-size:11px}.row{flex-direction:column}.row button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">📱</div><div><h2>KifoyatAppMarket</h2><small>Your apps. Your market.</small></div></div>
+ <div class="actions"><select id="lang" onchange="setLang(this.value)"><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option></select><button class="btn secondary" onclick="openAdmin()">⚙️ Admin</button></div>
+</header>
+<main>
+ <section class="hero"><h1 id="heroTitle">Барномаҳои беҳтарин дар як ҷо!</h1><p id="heroText">Ба KifoyatAppMarket хуш омадед. Барномаҳои моро пайдо кунед ва зеркашӣ намоед.</p><input class="search" id="search" placeholder="Ҷустуҷӯи барнома..." oninput="renderApps()"></section>
+ <div class="heading"><h2 id="appsTitle">📲 Ҳамаи барномаҳо</h2><span id="count" class="muted"></span></div>
+ <div class="categories" id="categories"></div><div class="grid" id="apps"></div>
+</main>
+<footer><h3>KifoyatAppMarket</h3>© 2026 KifoyatAppMarket. All rights reserved.</footer>
+
+<div class="modal" id="details"><div class="panel"><div class="panelhead"><h2 id="detailName">App</h2><button class="close" onclick="closeModal('details')">✕</button></div><div id="detailBody"></div></div></div>
+<div class="modal" id="admin"><div class="panel"><div class="panelhead"><h2>⚙️ Admin Panel</h2><button class="close" onclick="closeModal('admin')">✕</button></div><p class="muted">Идоракунии барномаҳо. Дар ин версия маълумот танҳо дар ҳамин браузер нигоҳ дошта мешавад.</p><button class="btn" style="width:100%;margin:12px 0" onclick="newApp()">+ Илова кардани барнома</button><div id="adminList"></div></div></div>
+<div class="modal" id="formModal"><div class="panel"><div class="panelhead"><h2 id="formHeading">Барномаи нав</h2><button class="close" onclick="closeModal('formModal')">✕</button></div>
+<form id="appForm">
+<input type="hidden" id="editId">
+<div class="field"><label>Номи барнома</label><input id="name" required placeholder="Мисол: ZabonDon"></div>
+<div class="field"><label>Категория</label><select id="category"><option value="education">Омӯзишӣ</option><option value="games">Бозиҳо</option><option value="tools">Воситаҳо</option><option value="other">Дигар</option></select></div>
+<div class="field"><label>Версия</label><input id="version" required placeholder="1.0"></div>
+<div class="field"><label>Тавсиф</label><textarea id="description" required></textarea></div>
+<div class="field"><label>Суроғаи расм (Image URL)</label><input id="image" type="url" placeholder="https://..."></div>
+<div class="field"><label>Суроғаи APK (Download URL)</label><input id="download" type="url" required placeholder="https://.../app.apk"></div>
+<div class="row"><button type="button" class="btn secondary" onclick="closeModal('formModal')">Бекор</button><button class="btn" type="submit">Захира кардан</button></div>
+</form></div></div>
+
+<script>
+const words={
+tg:{hero:"Барномаҳои беҳтарин дар як ҷо!",welcome:"Ба KifoyatAppMarket хуш омадед. Барномаҳои моро пайдо кунед ва зеркашӣ намоед.",apps:"📲 Ҳамаи барномаҳо",search:"Ҷустуҷӯи барнома...",all:"Ҳама",education:"Омӯзишӣ",games:"Бозиҳо",tools:"Воситаҳо",other:"Дигар",download:"⬇️ Download",details:"Маълумот",empty:"Барнома ёфт нашуд",version:"Версия",downloads:"Зеркашиҳо"},
+ru:{hero:"Лучшие приложения в одном месте!",welcome:"Добро пожаловать в KifoyatAppMarket. Находите и скачивайте наши приложения.",apps:"📲 Все приложения",search:"Поиск приложений...",all:"Все",education:"Обучение",games:"Игры",tools:"Инструменты",other:"Другое",download:"⬇️ Скачать",details:"Подробнее",empty:"Приложения не найдены",version:"Версия",downloads:"Скачивания"}
+};
+const initial=[{id:"zabondon",name:"ZabonDon",category:"education",version:"4.0",description:"Барномаи омӯзиши забонҳои русӣ ва англисӣ. Бо дарсҳо, луғат ва бозиҳо.",image:"",download:"",count:0}];
+let lang=localStorage.getItem("kam_lang")||"tg",filter="all";
+function readApps(){try{let a=JSON.parse(localStorage.getItem("kam_apps"));return Array.isArray(a)?a:initial}catch(e){return initial}}
+let data=readApps();
+function save(){localStorage.setItem("kam_apps",JSON.stringify(data))}
+function tr(k){return words[lang][k]||k}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function urlOk(s){try{let u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}}
+function setLang(v){lang=v;localStorage.setItem("kam_lang",v);render()}
+function renderCats(){let box=document.getElementById("categories");box.innerHTML="";["all","education","games","tools","other"].forEach(c=>{let b=document.createElement("button");b.className="cat"+(filter===c?" active":"");b.textContent=tr(c);b.onclick=()=>{filter=c;renderCats();renderApps()};box.appendChild(b)})}
+function renderApps(){let box=document.getElementById("apps"),q=document.getElementById("search").value.toLowerCase();let list=data.filter(a=>(filter==="all"||a.category===filter)&&(a.name.toLowerCase().includes(q)||(a.description||"").toLowerCase().includes(q)));document.getElementById("count").textContent=list.length+" apps";box.innerHTML="";if(!list.length){box.innerHTML='<div class="muted" style="grid-column:1/-1;text-align:center;padding:35px">'+tr("empty")+"</div>";return}list.forEach(a=>{let el=document.createElement("article");el.className="app";let img=urlOk(a.image)?esc(a.image):"https://placehold.co/500x300/202c45/ffffff?text=Kifoyat+App";el.innerHTML=`<img src="${img}" alt="${esc(a.name)}"><h3>${esc(a.name)}</h3><p>${esc(a.description)}</p><div class="meta"><span>v${esc(a.version)}</span><span>${a.count||0} ⬇</span></div><div class="row"><button class="btn" onclick="downloadApp('${esc(a.id)}')">${tr("download")}</button><button class="btn secondary" onclick="showDetails('${esc(a.id)}')">${tr("details")}</button></div>`;box.appendChild(el)})}
+function showDetails(id){let a=data.find(x=>x.id===id);if(!a)return;document.getElementById("detailName").textContent=a.name;let img=urlOk(a.image)?esc(a.image):"https://placehold.co/500x300/202c45/ffffff?text=App";document.getElementById("detailBody").innerHTML=`<img class="detailimg" src="${img}"><h2 style="margin-top:12px">${esc(a.name)}</h2><p class="muted">${tr("version")}: ${esc(a.version)} · ${tr("downloads")}: ${a.count||0}</p><p class="muted" style="white-space:pre-wrap;margin:14px 0">${esc(a.description)}</p><button class="btn" style="width:100%" onclick="downloadApp('${esc(a.id)}')">${tr("download")}</button>`;openModal("details")}
+function downloadApp(id){let a=data.find(x=>x.id===id);if(!a)return;if(!urlOk(a.download)){alert("Барои ин барнома ҳоло файли APK илова нашудааст.");return}a.count=(a.count||0)+1;save();renderApps();window.open(a.download,"_blank","noopener")}
+function openAdmin(){renderAdmin();openModal("admin")}
+function renderAdmin(){let box=document.getElementById("adminList");box.innerHTML="";if(!data.length){box.textContent="Ҳоло барнома нест.";return}data.forEach(a=>{let el=document.createElement("div");el.className="adminitem";el.innerHTML=`<div><b>${esc(a.name)}</b><br><small>Version ${esc(a.version)}</small></div><div class="row"><button class="btn secondary" onclick="editApp('${esc(a.id)}')">✏️</button><button class="btn danger" onclick="removeApp('${esc(a.id)}')">🗑</button></div>`;box.appendChild(el)})}
+function newApp(){document.getElementById("appForm").reset();document.getElementById("editId").value="";document.getElementById("formHeading").textContent="Илова кардани барнома";openModal("formModal")}
+function editApp(id){let a=data.find(x=>x.id===id);if(!a)return;document.getElementById("editId").value=a.id;document.getElementById("name").value=a.name;document.getElementById("category").value=a.category;document.getElementById("version").value=a.version;document.getElementById("description").value=a.description;document.getElementById("image").value=a.image||"";document.getElementById("download").value=a.download||"";document.getElementById("formHeading").textContent="Таҳрири барнома";openModal("formModal")}
+document.getElementById("appForm").addEventListener("submit",e=>{e.preventDefault();let id=document.getElementById("editId").value,name=document.getElementById("name").value.trim(),category=document.getElementById("category").value,version=document.getElementById("version").value.trim(),description=document.getElementById("description").value.trim(),image=document.getElementById("image").value.trim(),download=document.getElementById("download").value.trim();if(!name||!version||!description||!urlOk(download)){alert("Маълумотро пур кунед. Суроғаи APK бояд дуруст бошад.");return}if(image&&!urlOk(image)){alert("Суроғаи расм дуруст нест.");return}if(id){let i=data.findIndex(x=>x.id===id);if(i>=0)data[i]={...data[i],name,category,version,description,image,download}}else data.push({id:"app_"+Date.now(),name,category,version,description,image,download,count:0});save();render();renderAdmin();closeModal("formModal");alert("Барнома захира шуд!")});
+function removeApp(id){if(!confirm("Ин барнома нест карда шавад?"))return;data=data.filter(a=>a.id!==id);save();render();renderAdmin()}
+function openModal(id){document.getElementById(id).classList.add("show")}function closeModal(id){document.getElementById(id).classList.remove("show")}
+function render(){document.getElementById("lang").value=lang;document.getElementById("heroTitle").textContent=tr("hero");document.getElementById("heroText").textContent=tr("welcome");document.getElementById("appsTitle").textContent=tr("apps");document.getElementById("search").placeholder=tr("search");renderCats();renderApps()}
+render();
+</script>
+</body>
+</html>
